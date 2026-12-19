@@ -1,0 +1,11 @@
+#!/bin/sh
+# HJ743 board sensors (DRAFT - rotations/addresses TODO bench verify)
+board_adc start
+# ICM-42688-P on SPI1, CS PB12, DRDY PE6
+icm42688p -s -b 1 -R 0 start
+# BMI088 on SPI2, accel CS PD4 / gyro CS PD5
+bmi088 -s -b 2 -A -R 0 start
+bmi088 -s -b 2 -G -R 0 start
+# DPS310 + IST8310 on internal I2C2; DPS310 addr 0x76/0x77 TODO by SDO strap
+dps310 -I -b 2 start
+ist8310 -I -b 2 -R 0 start

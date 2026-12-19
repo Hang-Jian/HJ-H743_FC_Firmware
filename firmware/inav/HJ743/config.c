@@ -1,5 +1,12 @@
-// DRAFT - reconstructed from HJ743 pinmap 2026-12-20, NOT upstream, must build & flight-test before submission.
+// DRAFT - defaults TBD after flight test (sensor alignment, serial functions, scales).
+#include <stdint.h>
 #include "platform.h"
-void targetConfiguration(void) {
-    // TODO defaults: serial functions, battery scales, sensor alignment after flight test
+#include "config/config_master.h"
+#include "config/feature.h"
+#include "io/serial.h"
+#include "fc/config.h"
+void targetConfiguration(void)
+{
+    serialConfigMutable()->portConfigs[3].functionMask = FUNCTION_GPS;
+    serialConfigMutable()->portConfigs[7].functionMask = FUNCTION_ESCSERIAL;
 }

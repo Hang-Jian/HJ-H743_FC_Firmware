@@ -1,30 +1,22 @@
 // DRAFT - reconstructed from HJ743 pinmap 2026-12-20, NOT upstream, must build & flight-test before submission.
+// Build-verified locally 2026-12-20 against betaflight master (see compile report). Manufacturer ID ARKL pending official registration.
 #pragma once
-#define FC_TARGET_MCU STM32H743
-#define BOARD_NAME HJ743
-#define MANUFACTURER_ID XXXX  // TODO register 4-letter ID first
 
+#define FC_TARGET_MCU   STM32H743
+#define BOARD_NAME      HJ743
+#define MANUFACTURER_ID ARKL
+
+#define USE_ACC
 #define USE_GYRO
-#define USE_GYRO_SPI_ICM42688P
-#define GYRO_1_SPI_INSTANCE SPI1
-#define GYRO_1_CS_PIN PB12
-#define GYRO_1_EXTI_PIN PE6
-// BMI088 on SPI2 is NOT supported by Betaflight - do not define.
 #define USE_ACC_SPI_ICM42688P
+#define USE_GYRO_SPI_ICM42688P
+// BMI088 on SPI2 is NOT supported by Betaflight - do not define.
 #define USE_BARO
 #define USE_BARO_DPS310
-#define BARO_I2C_INSTANCE I2C2
 #define USE_MAG
 #define USE_MAG_IST8310
-#define MAG_I2C_INSTANCE I2C2
 #define USE_SDCARD
-#define SDCARD_SPI_INSTANCE SPI3  // TODO HJ743 uses SDMMC1 - verify BF SDIO support/config
-#define USE_FLASHFS
-#define USE_ADC
-#define ADC_VBAT_PIN PC0
-#define ADC_CURR_PIN PC1
-#define USE_LED_STRIP
-#define LED_STRIP_PIN PE3  // TODO verify RGB strip pin vs status LEDs
+#define USE_SDCARD_SDIO
 
 #define MOTOR1_PIN PE14
 #define MOTOR2_PIN PE13
@@ -36,6 +28,8 @@
 #define MOTOR8_PIN PD13
 #define MOTOR9_PIN PD14
 #define MOTOR10_PIN PD15
+// LED strip: PE3 has no timer channel on H743; RGB strip pin/function TBD by R&D, not defined for build.
+// #define LED_STRIP_PIN PE3
 
 #define UART1_TX_PIN PA9
 #define UART1_RX_PIN PA10
@@ -51,17 +45,69 @@
 #define UART7_RX_PIN PE7
 #define UART8_TX_PIN PE1
 #define UART8_RX_PIN PE0
+
 #define I2C1_SCL_PIN PB6
 #define I2C1_SDA_PIN PB7
 #define I2C2_SCL_PIN PB10
 #define I2C2_SDA_PIN PB11
+#define MAG_I2C_INSTANCE I2CDEV_2
+#define BARO_I2C_INSTANCE I2CDEV_2
+
 #define SPI1_SCK_PIN PA5
-#define SPI1_MISO_PIN PA6
-#define SPI1_MOSI_PIN PA7
-#define SPI2_SCK_PIN PD3
-#define SPI2_MISO_PIN PC2
-#define SPI2_MOSI_PIN PC3
+#define SPI1_SDI_PIN PA6
+#define SPI1_SDO_PIN PA7
+#define USE_SPI_GYRO
+#define GYRO_1_SPI_INSTANCE SPI1
+#define GYRO_1_CS_PIN PB12
+#define GYRO_1_EXTI_PIN PE6
+
+#define SDIO_CK_PIN PC12
+#define SDIO_CMD_PIN PD2
+#define SDIO_D0_PIN PC8
+#define SDIO_D1_PIN PC9
+#define SDIO_D2_PIN PC10
+#define SDIO_D3_PIN PC11
+#define SDIO_USE_4BIT 1
+#define SDIO_DEVICE SDIODEV_1
+#define DEFAULT_BLACKBOX_DEVICE BLACKBOX_DEVICE_SDCARD
+
+#define ADC_VBAT_PIN PC0
+#define ADC_CURR_PIN PC1
+#define ADC_INSTANCE ADC1
+#define DEFAULT_VOLTAGE_METER_SOURCE VOLTAGE_METER_ADC
+#define DEFAULT_CURRENT_METER_SOURCE CURRENT_METER_ADC
+#define DEFAULT_VOLTAGE_METER_SCALE 210
+
 #define LED0_PIN PE4
 #define LED1_PIN PE5
-#define BEEPER_PIN NONE
+#define LED2_PIN PE3
+#define USE_USB_DETECT
 #define USB_DETECT_PIN PA8
+
+#define TIMER_PIN_MAPPING \
+    TIMER_PIN_MAP( 0, MOTOR1_PIN, 1,  0 ) \
+    TIMER_PIN_MAP( 1, MOTOR2_PIN, 1,  1 ) \
+    TIMER_PIN_MAP( 2, MOTOR3_PIN, 1,  2 ) \
+    TIMER_PIN_MAP( 3, MOTOR4_PIN, 1,  3 ) \
+    TIMER_PIN_MAP( 4, MOTOR5_PIN, 2,  4 ) \
+    TIMER_PIN_MAP( 5, MOTOR6_PIN, 2,  5 ) \
+    TIMER_PIN_MAP( 6, MOTOR7_PIN, 1,  6 ) \
+    TIMER_PIN_MAP( 7, MOTOR8_PIN, 1,  7 ) \
+    TIMER_PIN_MAP( 8, MOTOR9_PIN, 1,  8 ) \
+    TIMER_PIN_MAP( 9, MOTOR10_PIN, 1, 9 )
+
+#define ADC1_DMA_OPT 10
+#define ADC3_DMA_OPT 11
+#define TIMUP1_DMA_OPT 12
+#define TIMUP3_DMA_OPT 13
+#define TIMUP4_DMA_OPT 14
+
+#define MSP_UART SERIAL_PORT_USART1
+#define ESC_SENSOR_UART SERIAL_PORT_USART7
+#define SERIALRX_UART SERIAL_PORT_USART6
+#ifdef USE_GPS
+#define GPS_UART SERIAL_PORT_USART3
+#endif
+#ifdef USE_OSD_HD
+#define MSP_DISPLAYPORT_UART SERIAL_PORT_USART2
+#endif

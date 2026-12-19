@@ -1,0 +1,9 @@
+#!/bin/sh
+# HJ743 defaults (DRAFT)
+# Voltage divider 200k/10k = 21.0 nominal; TODO calibrate (manual 21.2 / 600X 23.77 conflict)
+param set-default BAT1_V_DIV 21.0
+# External current sense via ESC connector; TODO calibrate scale
+param set-default BAT1_A_PER_V 40.2
+param set-default SYS_HAS_MAG 1
+param set-default PWM_MAIN_TIM0 -4
+param set-default RC_INPUT_PROTO -1
