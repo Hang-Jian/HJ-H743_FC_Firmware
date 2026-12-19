@@ -15,9 +15,14 @@ HJ743 is an STM32H743 flight controller designed and manufactured in Taiwan by *
 - Form factor: 36 × 36 mm, 30.5 × 30.5 mm mounting (M4)
 - No analog OSD chip; HD VTX via UART/DisplayPort
 
+## Aircraft flying HJ743
+- **ANSPEAR 980** — hand-launched fixed-wing UAV, up to 2 h endurance (empty), 120 km/h
+- **ANTRAIN** — modular quadcopter platform, 3 configurations, open architecture
+- **ANBALL S200** — drone soccer competition aircraft, 7 min flight time, 296 g
+
 ## Repository layout
 - `ArduPilot/`, `Betaflight/`, `INAV/` — manufacturer firmware binaries by version
-- `firmware/` — board definition sources prepared for upstream submission (draft, pending build/flight verification)
+- `firmware/` — board definition sources prepared for upstream submission (draft, compile-verified 2026-12-20, pending flight verification)
 - `docs/` — hardware, pinmap, testing, registration roadmap, compliance & trademarks
 - `Vehicle Backup/` — reference vehicle parameter backups (not defaults; verify before use)
 
