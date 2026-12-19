@@ -2,7 +2,7 @@
 ## Sensors
 BMI088 (SPI2, accel/gyro separate CS), ICM-42688-P (SPI1, DRDY PE6), DPS310 barometer (I2C2), IST8310 magnetometer (I2C2), external I2C1 on GPS connector.
 ## Power
-MP9943 buck regulators for 5V/3A and 12V/3A; VTX power jumper JP1 selects +12V or VBAT. Input voltage range: to be finalized in datasheet (design files indicate 3–8S regulator stage; published material states 2–6S — do not exceed the rating printed for your board revision).
+MP9943 buck regulators for 5V/3A and 12V/3A; VTX power jumper JP1 selects +12V or VBAT. Input voltage: 2–6S (published rating; regulator stage thermal validation for higher input is in progress — do not exceed 6S until an updated datasheet is issued).
 ## Connectors
 ESC1 (M1–M4, ESC telemetry RX, current sense, VBAT), ESC2 (M5–M10, VBAT), TELEM1 (UART1), TELEM2/HD VTX (UART2, shared), GPS (UART3 + I2C1), UART4, RC (UART6, shared with Air Unit SBUS), UART8, CAN, I2C1, SWD, USB-C, MicroSD.
 ## Known errata / verification items
